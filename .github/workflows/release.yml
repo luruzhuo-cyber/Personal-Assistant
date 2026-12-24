@@ -26,6 +26,11 @@ jobs:
       - run: npm ci
       - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
       - run: npm run tauri build -- --bundles nsis
+      - name: Verify clean-runner install lifecycle
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1).FullName
+          ./scripts/windows-install-smoke.ps1 -Installer $installer
       - name: Checksums
         shell: pwsh
         run: |
@@ -36,6 +41,7 @@ jobs:
           path: |
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
+            src-tauri/target/release/bundle/nsis/install-smoke.json
       - name: Create release draft
         if: github.event_name == 'push'
         shell: pwsh
@@ -48,6 +54,7 @@ jobs:
           $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" 2>$null | ConvertFrom-Json
           if ($LASTEXITCODE -eq 0) {
             if (-not $release.draft) { throw 'Version already published; bump version before rebuilding.' }
+            gh release edit $tag --target $env:GITHUB_SHA --draft
             gh release upload $tag @assets --clobber
           } else {
             gh release create $tag --target $env:GITHUB_SHA --draft --generate-notes @assets
