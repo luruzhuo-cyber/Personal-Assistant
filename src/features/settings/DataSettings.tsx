@@ -15,6 +15,7 @@ export function DataSettings(){
  <label htmlFor="backup-file">恢复已有备份</label><select id="backup-file" value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);setConfirm(false)}}><option value="">选择备份</option>{files.map(f=><option key={f.name} value={f.name}>{f.name} · {Math.ceil(f.bytes/1024)} KB</option>)}</select>
  {selected&&<SelectiveRestore key={selected} backup={selected}/>}
  {confirm?<div className="restore-confirm"><p>恢复后使用所选备份中的设置与草稿。当前数据会先自动备份。</p><button disabled={busy} onClick={()=>void restore()}>确认恢复</button><button disabled={busy} onClick={()=>setConfirm(false)}>取消</button></div>:<button className="secondary" disabled={busy||!selected} onClick={()=>setConfirm(true)}>整库恢复所选备份</button>}
- <details className="font-info"><summary>HarmonyOS Sans SC 字体与许可</summary><p>Partner 使用 HarmonyOS Sans SC 字体，Copyright 2021 Huawei Device Co., Ltd.</p><a href="/fonts/harmony/LICENSE.txt" target="_blank" rel="noreferrer">HarmonyOS Sans 字体许可</a><p>Inter、JetBrains Mono、Playfair Display、STIX Two Math 随应用提供。</p></details><p role="status" className="message">{message}</p></section>
+ <details className="font-info"><summary>HarmonyOS Sans SC 字体与许可</summary><p>Partner 使用 HarmonyOS Sans SC 字体，Copyright 2021 Huawei Device Co., Ltd.</p><a href="/fonts/harmony/LICENSE.txt" target="_blank" rel="noreferrer">HarmonyOS Sans 字体许可</a><p>Inter、JetBrains Mono、Playfair Display、STIX Two Math 随应用提供。</p>{[["inter","Inter"],["jetbrains-mono","JetBrains Mono"],["playfair-display","Playfair Display"],["stix-two-math","STIX Two Math"]].map(([file,name])=><p key={file}><a href={`/fonts/licenses/${file}.txt`} target="_blank" rel="noreferrer">{name} 字体许可</a></p>)}</details><p role="status" className="message">{message}</p></section>
 }
+
 

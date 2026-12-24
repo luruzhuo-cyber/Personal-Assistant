@@ -6,6 +6,9 @@ on:
     tags: ['v*']
 permissions:
   contents: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest
@@ -17,6 +20,9 @@ jobs:
           cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - run: node scripts/check-release.mjs
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
       - run: npm ci
       - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
       - run: npm run tauri build -- --bundles nsis
