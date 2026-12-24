@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react';
+export function Toast({text}:{text:string}){const [visible,setVisible]=useState(false);useEffect(()=>{setVisible(Boolean(text));if(!text)return;const timer=setTimeout(()=>setVisible(false),4000);return()=>clearTimeout(timer)},[text]);if(!visible||!text)return null;return <div className="feedback-toast" role="status"><span className="feedback-dot"/>{text}<button aria-label="关闭提示" onClick={()=>setVisible(false)}>×</button></div>}

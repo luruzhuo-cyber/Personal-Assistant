@@ -1,0 +1,14 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {App} from './app/App';
+import './styles/global.css';
+import './styles/desktop-theme.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/playfair-display';
+import '@fontsource/stix-two-math';
+import './styles/reference-system.css';
+import './styles/themes.css';
+import {applyAppearance} from './lib/appearance';
+applyAppearance();
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

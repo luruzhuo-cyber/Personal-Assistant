@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+*.log
+
+# Local user data
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+vault.bin
+vault-backups/
+exports/
+
+partner-*.py
+.env
+.env.*
+
